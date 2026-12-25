@@ -18,8 +18,8 @@ Route::get('/', function () {
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
-// Admin routes - temporarily without admin middleware
-Route::middleware(['auth'])->group(function () {
+// Admin routes require both authentication and the admin role.
+Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users');
     Route::get('/admin/deposit/{userId}', [AdminController::class, 'showDepositForm'])->name('admin.deposit.form');

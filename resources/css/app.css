@@ -153,10 +153,6 @@ form * {
     pointer-events: auto !important;
 }
 
-/* Remove any potential overlay elements */
-.overlay, .modal-backdrop, .backdrop {
-    display: none !important;
-}
 
 /* Ensure proper stacking for form elements */
 .mb-4, .mb-6 {
@@ -197,11 +193,6 @@ form * {
     border-color: #3b82f6 !important;
 }
 
-/* Debugging: Make any overlays visible */
-.overlay, .modal-backdrop, .backdrop, [class*="overlay"], [class*="backdrop"] {
-    background-color: rgba(255, 0, 0, 0.3) !important;
-    border: 2px solid red !important;
-}
 
 /* Force form elements to be interactive */
 form input, form button, form select, form textarea {
@@ -222,12 +213,6 @@ form input, form button, form select, form textarea {
     visibility: visible !important;
 }
 
-/* Remove any potential CSS that might be hiding elements */
-.hidden, .invisible, .opacity-0 {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
 
 /* Force proper form styling */
 input[type="email"], input[type="password"], input[type="text"], input[type="tel"] {
