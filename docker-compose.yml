@@ -11,15 +11,13 @@ services:
       APP_DEBUG: "true"
       APP_URL: http://localhost:8000
       DB_CONNECTION: sqlite
-      DB_DATABASE: /var/www/html/database/database.sqlite
+      DB_DATABASE: /var/www/html/storage/database.sqlite
       SESSION_DRIVER: database
       CACHE_STORE: database
       QUEUE_CONNECTION: database
       MAIL_MAILER: log
     volumes:
-      - banking_database:/var/www/html/database
       - banking_storage:/var/www/html/storage
 
 volumes:
-  banking_database:
   banking_storage:

@@ -14,6 +14,7 @@ if [ -z "${APP_KEY:-}" ]; then
 fi
 
 php artisan migrate --force --no-interaction
+php artisan db:seed --force --no-interaction
 php artisan storage:link --force 2>/dev/null || true
 php artisan config:cache
 php artisan route:cache

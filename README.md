@@ -123,6 +123,20 @@ Build the frontend with:
 npm run build
 ```
 
+## Demo admin account
+
+The container seeds an administrator account on startup. Use the normal `/login` page; administrators are redirected to `/admin/dashboard` after login.
+
+Default local credentials:
+
+```text
+Email: admin@example.com
+Password: Admin1234!
+PIN: 1234
+```
+
+Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_PIN` in the deployment environment to use different credentials. The admin account is created by `php artisan db:seed` during container startup.
+
 ## Project structure
 
 ```text
