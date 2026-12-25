@@ -2,6 +2,8 @@
 set -eu
 
 mkdir -p database storage/framework/cache storage/framework/sessions storage/framework/views storage/logs
+chown -R www-data:www-data storage bootstrap/cache database
+chmod -R ug+rwX storage bootstrap/cache database
 if [ ! -f .env ]; then
     cp .env.example .env
 fi
@@ -17,4 +19,4 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
-exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}"
+exec apache2-foreground
