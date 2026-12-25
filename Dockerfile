@@ -16,8 +16,8 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
 FROM php:8.3-cli-alpine AS runtime
 WORKDIR /var/www/html
 
-RUN apk add --no-cache sqlite-libs sqlite-dev \
-    && docker-php-ext-install pdo_sqlite \
+RUN apk add --no-cache sqlite-libs sqlite-dev postgresql-dev \
+    && docker-php-ext-install pdo_sqlite pdo_pgsql \
     && mkdir -p database storage/framework/cache storage/framework/sessions storage/framework/views storage/logs
 
 COPY --from=vendor /app/vendor ./vendor
