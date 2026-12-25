@@ -21,12 +21,6 @@ class SendVerificationCode extends Mailable
     {
         $this->code = $code;
     }
-     public function build(){
-        return $this->subject('Your Verification Code')
-                    ->view('emails.verify-code')
-                    ->with(['code'=> $this->code]);
-     }
-     
     public function envelope(): Envelope
     {
         return new Envelope(
@@ -41,6 +35,7 @@ class SendVerificationCode extends Mailable
     {
         return new Content(
             view: 'emails.verify-email',
+            with: ['code' => $this->code],
         );
     }
 
