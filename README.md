@@ -2,6 +2,8 @@
 
 A Laravel application that demonstrates user accounts, money transfers, transaction records, ledger entries, and role-based administration.
 
+Live demo: https://banking-system-6px3.onrender.com
+
 ## Features
 
 - User registration and login
@@ -32,7 +34,7 @@ Start the application:
 docker compose up --build
 ```
 
-Open http://localhost:8000.
+Open http://localhost:8000 for the local instance.
 
 Stop the application:
 
