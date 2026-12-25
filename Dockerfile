@@ -30,5 +30,5 @@ RUN chown -R www-data:www-data storage bootstrap/cache database \
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint
 RUN chmod +x /usr/local/bin/entrypoint
 
-EXPOSE 8080
+EXPOSE 10000
 ENTRYPOINT ["/usr/local/bin/entrypoint"]
