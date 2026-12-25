@@ -15,8 +15,12 @@
             </div>
         @else
             <p class="mb-4 text-sm text-gray-600">
-                Please enter the 6-digit verification code sent to your email address.
+                Enter the code sent to your email address. For this showcase, you can use the demo code shown below.
             </p>
+
+            <div class="mb-4 rounded-md border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">
+                Demo verification code: <strong>99999</strong>
+            </div>
 
             @if (session('error'))
                 <div class="mb-4 text-red-600 font-semibold">
@@ -28,7 +32,7 @@
                 @csrf
 
                 <label for="code" class="block mb-2 text-sm font-medium text-gray-700">Verification Code</label>
-                <input type="text" name="code" maxlength="6" 
+                <input type="text" name="code" maxlength="6" inputmode="numeric" autocomplete="one-time-code"
                        class="w-full px-4 py-2 border border-gray-300 rounded-md mb-4 focus:ring-blue-500"
                         placeholder="Enter 6 digit code" required>
                 

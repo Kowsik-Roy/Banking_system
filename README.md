@@ -68,6 +68,8 @@ npm run dev
 
 The Docker startup process creates the administrator account defined by the `ADMIN_*` environment variables. The normal login page is used for both regular users and administrators.
 
+The verification page accepts `99999` as a showcase code so the demo does not depend on email delivery.
+
 ## Tests
 
 ```bash
